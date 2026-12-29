@@ -1,0 +1,157 @@
+{
+ "produtos": {
+  "Colgate Tripla Ação Xtra White 120g": "/colgate/colgate-tripla-acao-xtra-white-120g.webp",
+  "Sorriso Ah! Dentes Brancos 120g": "/colgate/sorriso-ah-dentes-brancos-120g.webp",
+  "Colgate Tripla Ação Xtra White 3x70g": "/colgate/colgate-tripla-acao-xtra-white-3x70g.webp",
+  "Colgate Total Fresh Mint 90g": "/colgate/colgate-total-fresh-mint-90g.webp",
+  "Colgate Total Whitening 180g": "/colgate/colgate-total-whitening-180g.webp",
+  "Colgate Creme Dental Kids Harry Potter 100g": "/colgate/colgate-creme-dental-kids-harry-potter-100g.webp",
+  "Colgate Luminous White Color Correct 99,7g": "/colgate/colgate-luminous-white-color-correct-99-7g.webp",
+  "Colgate Luminous White Brilliant 140g": "/colgate/colgate-luminous-white-brilliant-140g.webp",
+  "Colgate Plax Fresh Mint 250ml": "/colgate/colgate-plax-fresh-mint-250ml.webp",
+  "Colgate Plax Odor Control 250ml": "/colgate/colgate-plax-odor-control-250ml.webp",
+  "Colgate Plax Melancia 250ml": "/colgate/colgate-plax-melancia-250ml.webp",
+  "Colgate Plax Melancia 500ml": "/colgate/colgate-plax-melancia-500ml.webp",
+  "Escova Colgate Harry Potter 2pk": "/colgate/escova-colgate-harry-potter-2pk.webp",
+  "Escova Colgate Slim Soft Gold e Black 2pk": "/colgate/escova-colgate-slim-soft-gold-e-black-2pk.webp",
+  "Escova Colgate Slim Soft Black 4pk": "/colgate/escova-colgate-slim-soft-black-4pk.webp",
+  "Escova Colgate Pro Cuidado 2pk": "/colgate/escova-colgate-pro-cuidado-2pk.webp",
+  "Escova Colgate ZigZag Carvão 2pk": "/colgate/escova-colgate-zigzag-carvao-2pk.webp",
+  "Escova Sorriso Fresh 5pk": "/colgate/escova-sorriso-fresh-5pk.webp",
+  "Escova Colgate Extra Clean 3pk": "/colgate/escova-colgate-extra-clean-3pk.webp",
+  "Escova Kids Harry Potter 1x": "/colgate/escova-kids-harry-potter-1x.webp",
+  "Escova Kids Harry Potter 2pk": "/colgate/escova-kids-harry-potter-2pk.webp",
+  "Escova Kids Harry Potter 4pack": "/colgate/escova-kids-harry-potter-4pack.webp",
+  "Palmolive Sabonete Barra 150g": "/colgate/palmolive-sabonete-barra-150g.webp",
+  "Palmolive Sabonete Barra 85g": "/colgate/palmolive-sabonete-barra-85g.webp",
+  "Protex Limpeza Profunda Barra 85g": "/colgate/protex-limpeza-profunda-barra-85g.webp",
+  "Protex Limpeza Profunda Barra 3x85g": "/colgate/protex-limpeza-profunda-barra-3x85g.webp",
+  "Palmolive Luminous Oils Figo e Orquídea 650ml": "/colgate/palmolive-luminous-oils-figo-e-orquidea-650ml.webp",
+  "Palmolive Naturals Framboesa Refil 200ml": "/colgate/palmolive-naturals-framboesa-refil-200ml.webp",
+  "Protex Limpeza Profunda/Sérum Hialurônico 250ml": "/colgate/protex-limpeza-profunda-serum-hialuronico-250ml.webp",
+  "Protex Erva Doce 500ml": "/colgate/protex-erva-doce-500ml.webp",
+  "Darling Cachos Condicionador 315ml": "/colgate/darling-cachos-condicionador-315ml.webp",
+  "Pinho Sol 1000ml (leve 1000 pague 900)": "/colgate/pinho-sol-1000ml-leve-1000-pague-900.webp",
+  "Pinho Sol 1750ml": "/colgate/pinho-sol-1750ml.webp",
+  "Olá 1L": "/colgate/ola-1l.webp",
+  "Palmolive Naturals Melancia/Framboesa 250ml": "/colgate/palmolive-naturals-melancia-framboesa-250ml.webp",
+  "Palmolive Luminous Oils Figo e Orquídea/Abacate 250ml": "/colgate/palmolive-luminous-oils-figo-e-orquidea-abacate-250ml.webp",
+  "Colgate Total Bipack 180g Tartar & Whitening": "/colgate/colgate-total-bipack-180g-tartar-whitening.webp",
+  "Colgate Máxima Proteção Anticáries 120g": "https://zonasul.vteximg.com.br/arquivos/ids/3096995/VF4qT-qqCUAAAAAAAAS-jg.jpg",
+  "Sorriso Ah! Tripla 120g": "https://savegnagoio.vteximg.com.br/arquivos/ids/488014/CremeDentalSorriso120gTriplaLimp1.jpg",
+  "Sorriso Ah! Fresh 90g": "https://zonasul.vteximg.com.br/arquivos/ids/3042642/VF4qT-qqCUAAAAAAAAGtow.jpg",
+  "Sorriso Xtreme Fresh 120g": "https://savegnagoio.vteximg.com.br/arquivos/ids/487510/CremeDentalSorrisoXtremeFresh1201.jpg",
+  "Sorriso Ah! Fresh 3x90g": "https://zonasul.vteximg.com.br/arquivos/ids/3042642/VF4qT-qqCUAAAAAAAAGtow.jpg",
+  "Colgate Luminous White Color Correct 70g": "https://zonasul.vteximg.com.br/arquivos/ids/4419545/VF4qT-qqCUAAAAAAAAoJDw.jpg",
+  "Colgate Tripla Ação Xtra White 70g": "https://savegnagoio.vteximg.com.br/arquivos/ids/482414/CremeDentalColgateTriplaAcaoXtra1.jpg",
+  "Colgate Sensitive Pro-Alívio 90g 3x": "https://zonasul.vteximg.com.br/arquivos/ids/3096386/VF4qT-qqCUAAAAAAAAS1pg.jpg",
+  "Colgate Tripla Ação Preço Especial 180g": "https://savegnagoio.vteximg.com.br/arquivos/ids/482844/CremeDentalColgateTriplaAcao180g1.jpg",
+  "Colgate Natural Extracts 90g 3x": "https://zonasul.vteximg.com.br/arquivos/ids/3096468/VF4qT-qqCUAAAAAAAAS2Hw.jpg",
+  "Colgate Total Whitening 90g": "https://zonasul.vteximg.com.br/arquivos/ids/3096505/VF4qT-qqCUAAAAAAAAS2Nw.jpg",
+  "Colgate Luminous White Color Correct 133g": "https://savegnagoio.vteximg.com.br/arquivos/ids/500198/CREMEDENTALCOLGATELUMINOUSWHITEC1.jpg",
+  "Colgate Total Fresh & Whitening 140g": "https://supernossoio.vteximg.com.br/arquivos/ids/207337/Creme-Dental-Colgate-Total-12-Whitening-140g.jpg",
+  "Colgate Total Fresh & Whitening 180g": "https://savegnagoio.vteximg.com.br/arquivos/ids/494878/CremeDentalColgateTotal12Whiteni1.jpg",
+  "Colgate Plax Fresh Mint 500ml": "https://zonasul.vteximg.com.br/arquivos/ids/3096368/VF4qT-qqCUAAAAAAAAS1iQ.jpg",
+  "Colgate Plax Odor Control 500ml": "https://zonasul.vteximg.com.br/arquivos/ids/4064982/VF4qT-qqCUAAAAAAAAirYQ.jpg",
+  "Colgate Plax Fresh Mint 750ml": "https://zonasul.vteximg.com.br/arquivos/ids/3096766/VF4qT-qqCUAAAAAAAAS7hQ.jpg",
+  "Colgate Plax Odor Control 750ml": "https://zonasul.vteximg.com.br/arquivos/ids/3096458/VF4qT-qqCUAAAAAAAAS12w.jpg",
+  "Colgate Plax Melancia 750ml": "/colgate/colgate-plax-watermelon-750ml.webp",
+  "Colgate Plax Ice Infinity 750ml": "https://savegnagoio.vteximg.com.br/arquivos/ids/501865/ANTISSEPTICOBUCALCOLGATEPLAXICEI1.jpg",
+  "Escova Colgate Luminous White 2pk": "https://bistek.vteximg.com.br/arquivos/ids/216904/4001027-Escova-Dental-Colgate-Luminous-White-2un.png",
+  "Escova Colgate Total Limpeza Espuma e Whitening 2pk": "https://zonasul.vteximg.com.br/arquivos/ids/4218865/VF4qT-qqCUAAAAAAAAlTJg.jpg",
+  "Escova Colgate Sensitive 2pk": "https://zonasul.vteximg.com.br/arquivos/ids/3892264/VF4qT-qqCUAAAAAAAAg8jg.jpg",
+  "Escova Colgate ZigZag Carvão 4pk": "https://savegnagoio.vteximg.com.br/arquivos/ids/494883/EscovaDentalColgateZigZagCarvao41.jpg",
+  "Escova Sorriso Carvão 2pk": "https://savegnagoio.vteximg.com.br/arquivos/ids/485170/EscovaDentalSorrisocom02Unidades1.jpg",
+  "Escova Sorriso Original 1x": "https://savegnagoio.vteximg.com.br/arquivos/ids/490159/EscovaDentalSorrisoOriginalMacial1.jpg",
+  "Palmolive Sabonete Barra 3x85g": "https://zonasul.vteximg.com.br/arquivos/ids/4216382/VF4qT-qqCUAAAAAAAAko-g.jpg",
+  "Palmolive Sabonete Barra 6x85g": "https://zonasul.vteximg.com.br/arquivos/ids/4216382/VF4qT-qqCUAAAAAAAAko-g.jpg",
+  "Protex Limpeza Profunda Barra 6x85g": "https://savegnagoio.vteximg.com.br/arquivos/ids/494814/SaboneteAntibacterianoemBarraProt1.jpg",
+  "Palmolive Naturals Camélia 650ml": "https://savegnagoio.vteximg.com.br/arquivos/ids/484160/SaboneteLiquidoPalmoliveNaturalOl1.jpg",
+  "Palmolive Oils Figo e Orquídea/Abacate Refil 200ml": "https://zonasul.vteximg.com.br/arquivos/ids/4667273/VF4qT-qqCUAAAAAAAAo6uw.jpg",
+  "Palmolive Nutri-Milk/Jasmim Refil 900ml": "https://supernossoio.vteximg.com.br/arquivos/ids/435793/218671_0.png",
+  "Palmolive Smoothie Avocado/Iogurte 250ml": "https://zonasul.vteximg.com.br/arquivos/ids/4667269/VF4qT-qqCUAAAAAAAAo6wg.jpg",
+  "Palmolive Smoothie Cremoso e Esfoliante 250ml": "https://zonasul.vteximg.com.br/arquivos/ids/4667268/VF4qT-qqCUAAAAAAAAo6wQ.jpg",
+  "Protex Vitamina E 650ml": "https://zonasul.vteximg.com.br/arquivos/ids/3096434/VF4qT-qqCUAAAAAAAAPVKQ.jpg",
+  "Protex Vitamina E Refil 200ml": "https://supernossoio.vteximg.com.br/arquivos/ids/436461/170507_0.png",
+  "Protex Vitamina E Refil 900ml": "https://zonasul.vteximg.com.br/arquivos/ids/3521829/VF4qT-qqCUAAAAAAAAakBg.png",
+  "Palmolive Shampoo + Condicionador (kit)": "https://zonasul.vteximg.com.br/arquivos/ids/3038092/VF4qT-qqCUAAAAAAAAKjLA.jpg",
+  "Darling Tília Shampoo + Condicionador (kit)": "https://zonasul.vteximg.com.br/arquivos/ids/3096360/VF4qT-qqCUAAAAAAAAS1bw.jpg",
+  "Ajax Fresh 1L": "https://zonasul.vteximg.com.br/arquivos/ids/3216360/VF4qT-qqCUAAAAAAAAU5bw.jpg",
+  "Pinho Sol 500ml (leve 500 pague 450)": "/colgate/pinho-sol-500ml-leve-500-pague-450.webp",
+  "Pinho Sol Relançamento": "/colgate/pinho-sol-relancamento.webp",
+  "Escova Colgate Classic Clean 1x": "https://savegnagoio.vteximg.com.br/arquivos/ids/482608/EscovadeDenteColgateClassicClean1.jpg",
+  "Colgate Total Fresh & Whitening 220g": "/colgate/colgate-total-fresh-whitening-220g.webp",
+  "Palmolive PO RL + Underfill": "/colgate/palmolive-po-rl-underfill.webp",
+  "Creme Dental Sorriso Fresh Gel Edição Limitada Grêmio 90g": "/colgate/creme-dental-sorriso-fresh-gel-edicao-limitada-gremio-90g.webp",
+  "Creme Dental Sorriso Fresh Internacional Edição Limitada 90g": "/colgate/creme-dental-sorriso-fresh-internacional-edicao-limitada-90g.webp",
+  "Colgate Total Original Mint 90g — Cód. 971": "https://savegnagoio.vteximg.com.br/arquivos/ids/491883/CremeDentalColgateTotalOriginalM1.jpg",
+  "Colgate Total Original Mint 90g 3x — Cód. 985": "/colgate/colgate-total-original-mint-90g-3x.webp",
+  "Colgate Total Whitening 90g 3x — Cód. 970": "/colgate/colgate-total-whitening-90g-3x.webp",
+  "Colgate Total Original Mint 180g — Cód. 976": "/colgate/colgate-total-original-mint-180g.webp",
+  "Colgate Total Limpeza Profunda Interdental 90g — Cód. 12024": "/colgate/colgate-total-limpeza-profunda-interdental-90g.webp",
+  "Colgate Total Limpeza Profunda Interdental 180g — Cód. 12040": "https://zonasul.vteximg.com.br/arquivos/ids/4605149/VF4qT-qqCUAAAAAAAAowFw.jpg",
+  "Darling Cachos Shampoo 315ml — Cód. 12026": "/colgate/darling-cachos-shampoo-315ml.webp",
+  "Palmolive Bond Repair — Cód. 12272": "https://savegnagoio.vteximg.com.br/arquivos/ids/501940/SHCONDPALMOLIVESOSCUIDADOSESPECI1.jpg",
+  "Escova Colgate Classic Clean 3pk — Cód. 1758": "/colgate/escova-colgate-classic-clean-3pk.webp",
+  "Colgate Tripla Ação Xtra White 180g — Cód. 12760": "/colgate/colgate-tripla-acao-xtra-white-180g.webp",
+  "Sorriso Fresh Melancia 90g — Cód. 12719": "/colgate/sorriso-fresh-melancia-90g.webp",
+  "Colgate Plax Xtra Chill 500ml — Cód. 12720": "/colgate/colgate-plax-xtra-chill-500ml.webp",
+  "Palmolive Shampoo Colágeno e Biotina 315ml — Cód. 12502": "/colgate/palmolive-sh-colageno-biotina-315ml.webp",
+  "Palmolive Shampoo Hialurônico 315ml — Cód. 12271": "/colgate/palmolive-sh-hialuronico-315ml.webp",
+  "Palmolive Kids Shampoo Todo Tipo de Cabelo (Minions) 315ml — Cód. 12724": "/colgate/palmolive-kids-sh-todo-tipo-315ml.webp",
+  "Palmolive Kids Shampoo Cabelo Crespo (Gabby) 315ml — Cód. 12723": "/colgate/palmolive-kids-sh-crespo-315ml.webp",
+  "Palmolive Kids Condicionador Todo Tipo de Cabelo (Minions) 315ml — Cód. 12722": "/colgate/palmolive-kids-cond-todo-tipo-315ml.webp",
+  "Palmolive Kids Condicionador Cabelo Crespo (Gabby) 315ml — Cód. 12721": "/colgate/palmolive-kids-cond-crespo-315ml.webp",
+  "Pinho Sol Lavanda e Melaleuca 1,75L — Cód. 12761": "/colgate/pinho-sol-lavanda-melaleuca-1750ml.webp"
+ },
+ "planogramas": {
+  "oc-chb": {
+   "url": "/colgate/planograma-oc-chb.webp",
+   "titulo": "1ª Prioridade OC – CHB"
+  },
+  "oc": {
+   "url": "/colgate/planograma-oc.webp",
+   "titulo": "1ª Prioridade OC"
+  },
+  "hair": {
+   "url": "/colgate/planograma-hair.webp",
+   "titulo": "2ª Prioridade Hair"
+  },
+  "pc": {
+   "url": "/colgate/planograma-pc.webp",
+   "titulo": "4ª Prioridade PC"
+  },
+  "sorriso": {
+   "url": "/colgate/planograma-sorriso.webp",
+   "titulo": "3ª Prioridade Sorriso"
+  },
+  "display-colgate": {
+   "url": "/colgate/planograma-display-colgate.webp",
+   "titulo": "Display Colgate"
+  },
+  "display-sorriso": {
+   "url": "/colgate/planograma-display-sorriso.webp",
+   "titulo": "Display Sorriso"
+  },
+  "display-chb": {
+   "url": "/colgate/planograma-display-chb.webp",
+   "titulo": "Display CHB"
+  },
+  "display-lw": {
+   "url": "/colgate/planograma-display-lw.webp",
+   "titulo": "Display LW"
+  },
+  "display-palmolive": {
+   "url": "/colgate/planograma-display-palmolive.webp",
+   "titulo": "Display Palmolive"
+  },
+  "display-protex": {
+   "url": "/colgate/planograma-display-protex.webp",
+   "titulo": "Display Protex"
+  },
+  "display-home-care": {
+   "url": "/colgate/planograma-display-home-care.webp",
+   "titulo": "Display Home Care"
+  }
+ }
+}

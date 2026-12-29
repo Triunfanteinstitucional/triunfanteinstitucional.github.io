@@ -1,0 +1,312 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/// Tabela legada (pré-existente) de canais por indústria. Reaproveitada como
+/// fonte de canais para as indústrias novas via o model Canal (@@map abaixo).
+model canais {
+  id        Int    @id @default(autoincrement())
+  industria String @db.VarChar(50)
+  canal     String @db.VarChar(100)
+
+  @@unique([industria, canal])
+}
+
+// ════════════════════════════════════════════════════════════════════════
+// MODELOS NOVOS DA APLICAÇÃO (NestJS/Vue) — não existiam no server.js legado.
+// As tabelas antigas acima (submissoes, itens_presenca, respostas_questionario,
+// respostas_perguntas, canais) são preservadas como estão para não perder
+// histórico; os models abaixo cobrem o catálogo de indústrias/produtos que
+// antes vivia hardcoded em objetos JS no front. Sem autenticação — app aberto,
+// igual ao comportamento real do sistema legado.
+// ════════════════════════════════════════════════════════════════════════
+
+model Industria {
+  /// slug usado em toda a aplicação (ex: "marcas-proprias", "kraft", "mars-pet")
+  id                 String             @id @db.VarChar(50)
+  nome               String             @db.VarChar(150)
+  emoji              String?            @db.VarChar(10)
+  corHeader          String?            @map("cor_header") @db.VarChar(150)
+  ativo              Boolean            @default(true)
+  criadoEm           DateTime           @default(now()) @map("criado_em")
+  produtos           Produto[]
+  canais             CanalIndustria[]
+  referenciasVisuais ReferenciaVisual[]
+
+  @@map("industrias")
+}
+
+model Produto {
+  id          Int       @id @default(autoincrement())
+  industriaId String    @map("industria_id") @db.VarChar(50)
+  industria   Industria @relation(fields: [industriaId], references: [id], onDelete: Cascade)
+  nome        String    @db.VarChar(300)
+  /// agrupamento usado nos gráficos de categoria (ex: "Ketchup", "Zipoca", "MitBit")
+  categoria   String    @db.VarChar(150)
+  imagemUrl   String?   @map("imagem_url") @db.VarChar(500)
+  /// quando preenchido, este produto só aparece nesse canal (código de CanalIndustria);
+  /// null = aparece em todos os canais da indústria
+  canalCodigo String?   @map("canal_codigo") @db.VarChar(100)
+  /// "obrigatorio" | "recomendado" | "inovacao" — usado para o mix esperado por canal
+  nivel       String    @default("obrigatorio") @db.VarChar(30)
+  obrigatorio Boolean   @default(true)
+  ordem       Int       @default(0)
+  ativo       Boolean   @default(true)
+
+  @@unique([industriaId, canalCodigo, nome])
+  @@map("produtos")
+}
+
+/// Canais válidos por indústria quando a lista precisa ser fixa (ex: Mars Pet).
+/// Indústrias sem linhas aqui usam os canais distintos encontrados em `submissoes`.
+model CanalIndustria {
+  id          Int       @id @default(autoincrement())
+  industriaId String    @map("industria_id") @db.VarChar(50)
+  industria   Industria @relation(fields: [industriaId], references: [id], onDelete: Cascade)
+  codigo      String    @db.VarChar(100)
+  nome        String    @db.VarChar(150)
+  ordem       Int       @default(0)
+
+  @@unique([industriaId, codigo])
+  @@map("canais_industria")
+}
+
+/// Imagens de referência do checklist original (share/planograma/mix ideal) que
+/// aparecem acima da lista de produtos de uma categoria ou de um canal — preservadas
+/// do formulário legado (ex: share ideal da Marcas Próprias, mix prioritário do Mars Pet).
+model ReferenciaVisual {
+  id          Int       @id @default(autoincrement())
+  industriaId String    @map("industria_id") @db.VarChar(50)
+  industria   Industria @relation(fields: [industriaId], references: [id], onDelete: Cascade)
+  /// null = aplica-se independente da categoria (ex: uma imagem por canal)
+  categoria   String?   @db.VarChar(150)
+  /// null = aplica-se a todos os canais
+  canalCodigo String?   @map("canal_codigo") @db.VarChar(100)
+  /// null = aplica-se a obrigatório e recomendado; senão casa com Produto.nivel
+  nivel       String?   @db.VarChar(30)
+  imagemUrl   String    @map("imagem_url") @db.VarChar(500)
+  texto       String?   @db.VarChar(500)
+  ordem       Int       @default(0)
+
+  @@map("referencias_visuais")
+}
+
+/// Respostas por marca do checklist de Marcas Próprias:
+/// "Planograma está correto?" e "Existe material de merchandising implementado?"
+/// Cada uma, quando SIM, guarda a URL da foto no bucket.
+model respostas_marca {
+  id          Int        @id @default(autoincrement())
+  submissaoId Int        @map("submissao_id")
+  submissao   submissoes @relation(fields: [submissaoId], references: [id], onDelete: Cascade)
+  marca       String     @db.VarChar(150)
+  /// "planograma" | "material"
+  pergunta    String     @db.VarChar(30)
+  resposta    Boolean?
+  fotoUrl     String?    @map("foto_url") @db.VarChar(500)
+  criadoEm    DateTime   @default(now()) @map("criado_em")
+
+  @@unique([submissaoId, marca, pergunta])
+  @@map("respostas_marca")
+}
+
+model itens_presenca {
+  id           Int      @id @default(autoincrement())
+  submissao_id Int
+  item         String
+  secao        String?
+  tipo         String?
+  presente     String?
+  preco        Decimal? @db.Decimal(10, 2)
+}
+
+model respostas_perguntas {
+  id             Int      @id @default(autoincrement())
+  submissao_id   Int?
+  pergunta_id    String?
+  pergunta_texto String?
+  resposta       Boolean?
+}
+
+model respostas_questionario {
+  id             Int         @id @default(autoincrement())
+  submissao_id   Int?
+  pergunta_id    Int?
+  pergunta_texto String?     @db.VarChar(500)
+  resposta       Boolean?
+  observacoes    String?
+  criado_em      DateTime?   @default(now()) @db.Timestamp(6)
+  submissoes     submissoes? @relation(fields: [submissao_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@unique([submissao_id, pergunta_id])
+}
+
+model submissoes {
+  id                                              Int                      @id @default(autoincrement())
+  marca                                           String                   @db.VarChar(100)
+  canal                                           String                   @db.VarChar(100)
+  filial                                          String                   @db.VarChar(100)
+  cliente                                         String                   @db.VarChar(200)
+  colaborador                                     String                   @db.VarChar(200)
+  data_visita                                     DateTime                 @db.Date
+  data_envio                                      DateTime?                @db.Timestamp(6)
+  industria                                       String?                  @db.VarChar(50)
+  criado_em                                       DateTime?                @default(now()) @db.Timestamptz(6)
+  /// Geolocalização do promotor no momento do envio (hoje só a Baly captura).
+  /// geo_erro guarda o motivo quando não foi possível obter a posição.
+  latitude                                        Decimal?                 @db.Decimal(10, 7)
+  longitude                                       Decimal?                 @db.Decimal(10, 7)
+  precisao_m                                      Decimal?                 @db.Decimal(8, 2)
+  geo_erro                                        String?                  @db.VarChar(200)
+  geo_capturado_em                                DateTime?                @db.Timestamptz(6)
+  Presente__Ketchup_Heinz_260g                    String?                  @map("Presente: Ketchup Heinz 260g")
+  Pre_o__Ketchup_Heinz_260g                       String?                  @map("Preço: Ketchup Heinz 260g")
+  Presente__Ketchup_Trad__Quero_400g              String?                  @map("Presente: Ketchup Trad. Quero 400g")
+  Pre_o__Ketchup_Trad__Quero_400g                 String?                  @map("Preço: Ketchup Trad. Quero 400g")
+  Presente__Ketchup_Trad__Hemmer_320g             String?                  @map("Presente: Ketchup Trad. Hemmer 320g")
+  Pre_o__Ketchup_Trad__Hemmer_320g                String?                  @map("Preço: Ketchup Trad. Hemmer 320g")
+  Presente__Ketchup_Heinz_397g                    String?                  @map("Presente: Ketchup Heinz 397g")
+  Pre_o__Ketchup_Heinz_397g                       String?                  @map("Preço: Ketchup Heinz 397g")
+  Presente__Maionese_Alho_com_Ervas_Heinz_215g    String?                  @map("Presente: Maionese Alho com Ervas Heinz 215g")
+  Pre_o__Maionese_Alho_com_Ervas_Heinz_215g       String?                  @map("Preço: Maionese Alho com Ervas Heinz 215g")
+  Presente__Maionese_Heinz_215g                   String?                  @map("Presente: Maionese Heinz 215g")
+  Pre_o__Maionese_Heinz_215g                      String?                  @map("Preço: Maionese Heinz 215g")
+  Presente__Maionese_Hemmer_SC_200g               String?                  @map("Presente: Maionese Hemmer SC 200g")
+  Pre_o__Maionese_Hemmer_SC_200g                  String?                  @map("Preço: Maionese Hemmer SC 200g")
+  Presente__Maionese_Receita_Caseira_Hemmer_500g  String?                  @map("Presente: Maionese Receita Caseira Hemmer 500g")
+  Pre_o__Maionese_Receita_Caseira_Hemmer_500g     String?                  @map("Preço: Maionese Receita Caseira Hemmer 500g")
+  Presente__Maionese_Quero_SC_200g                String?                  @map("Presente: Maionese Quero SC 200g")
+  Pre_o__Maionese_Quero_SC_200g                   String?                  @map("Preço: Maionese Quero SC 200g")
+  Presente__Maionese_Heinz_400g                   String?                  @map("Presente: Maionese Heinz 400g")
+  Pre_o__Maionese_Heinz_400g                      String?                  @map("Preço: Maionese Heinz 400g")
+  Presente__Molho_Trad__Heinz_SC_240g             String?                  @map("Presente: Molho Trad. Heinz SC 240g")
+  Pre_o__Molho_Trad__Heinz_SC_240g                String?                  @map("Preço: Molho Trad. Heinz SC 240g")
+  Presente__Molho_Trad__Quero_SC_240g             String?                  @map("Presente: Molho Trad. Quero SC 240g")
+  Pre_o__Molho_Trad__Quero_SC_240g                String?                  @map("Preço: Molho Trad. Quero SC 240g")
+  Presente__Extrato_de_Tomate_Quero_TP_130g       String?                  @map("Presente: Extrato de Tomate Quero TP 130g")
+  Pre_o__Extrato_de_Tomate_Quero_TP_130g          String?                  @map("Preço: Extrato de Tomate Quero TP 130g")
+  Presente__Molho_Trad__Heinz_VD_320g             String?                  @map("Presente: Molho Trad. Heinz VD 320g")
+  Pre_o__Molho_Trad__Heinz_VD_320g                String?                  @map("Preço: Molho Trad. Heinz VD 320g")
+  Presente__Molho_Manjeric_o_Quero_SC_240g        String?                  @map("Presente: Molho Manjericão Quero SC 240g")
+  Pre_o__Molho_Manjeric_o_Quero_SC_240g           String?                  @map("Preço: Molho Manjericão Quero SC 240g")
+  Presente__Molho_Trad__Quero_SC_240g_1           String?                  @map("Presente: Molho Trad. Quero SC 240g_1")
+  Pre_o__Molho_Trad__Quero_SC_240g_1              String?                  @map("Preço: Molho Trad. Quero SC 240g_1")
+  Presente__Milho_Verde_Quero_LT_170g             String?                  @map("Presente: Milho Verde Quero LT 170g")
+  Pre_o__Milho_Verde_Quero_LT_170g                String?                  @map("Preço: Milho Verde Quero LT 170g")
+  Presente__Milho_Verde_Quero_SC_170g             String?                  @map("Presente: Milho Verde Quero SC 170g")
+  Pre_o__Milho_Verde_Quero_SC_170g                String?                  @map("Preço: Milho Verde Quero SC 170g")
+  Presente__Ervilha_Quero_LT_170g                 String?                  @map("Presente: Ervilha Quero LT 170g")
+  Pre_o__Ervilha_Quero_LT_170g                    String?                  @map("Preço: Ervilha Quero LT 170g")
+  Presente__Ervilha_Quero_SC_170g                 String?                  @map("Presente: Ervilha Quero SC 170g")
+  Pre_o__Ervilha_Quero_SC_170g                    String?                  @map("Preço: Ervilha Quero SC 170g")
+  Presente__Seleta_de_Legumes_Quero_LT_170g       String?                  @map("Presente: Seleta de Legumes Quero LT 170g")
+  Pre_o__Seleta_de_Legumes_Quero_LT_170g          String?                  @map("Preço: Seleta de Legumes Quero LT 170g")
+  Presente__Pepinos_Rodelas_Agri__Hemmer_VD_440g  String?                  @map("Presente: Pepinos Rodelas Agri. Hemmer VD 440g")
+  Pre_o__Pepinos_Rodelas_Agri__Hemmer_VD_440g     String?                  @map("Preço: Pepinos Rodelas Agri. Hemmer VD 440g")
+  Presente__Seleta_de_Legumes_Quero_SC_170g       String?                  @map("Presente: Seleta de Legumes Quero SC 170g")
+  Pre_o__Seleta_de_Legumes_Quero_SC_170g          String?                  @map("Preço: Seleta de Legumes Quero SC 170g")
+  Presente__Pepinos_Cond__Suave_Hemmer_VD_300g    String?                  @map("Presente: Pepinos Cond. Suave Hemmer VD 300g")
+  Pre_o__Pepinos_Cond__Suave_Hemmer_VD_300g       String?                  @map("Preço: Pepinos Cond. Suave Hemmer VD 300g")
+  Presente__Pepinos_em_Vinagre_Suave_Taua_VD_300g String?                  @map("Presente: Pepinos em Vinagre Suave Taua VD 300g")
+  Pre_o__Pepinos_em_Vinagre_Suave_Taua_VD_300g    String?                  @map("Preço: Pepinos em Vinagre Suave Taua VD 300g")
+  Presente__Mostarda_Heinz_255g                   String?                  @map("Presente: Mostarda Heinz 255g")
+  Pre_o__Mostarda_Heinz_255g                      String?                  @map("Preço: Mostarda Heinz 255g")
+  Presente__Mostarda_Amarela_Hemmer_200g          String?                  @map("Presente: Mostarda Amarela Hemmer 200g")
+  Pre_o__Mostarda_Amarela_Hemmer_200g             String?                  @map("Preço: Mostarda Amarela Hemmer 200g")
+  Presente__Barbecue_Trad__Hemmer_330g            String?                  @map("Presente: Barbecue Trad. Hemmer 330g")
+  Pre_o__Barbecue_Trad__Hemmer_330g               String?                  @map("Preço: Barbecue Trad. Hemmer 330g")
+  Presente__Barbecue_Trad__Heinz_260g             String?                  @map("Presente: Barbecue Trad. Heinz 260g")
+  Pre_o__Barbecue_Trad__Heinz_260g                String?                  @map("Preço: Barbecue Trad. Heinz 260g")
+  Presente__Ketchup_Trad__Heinz_397g              String?                  @map("Presente: Ketchup Trad. Heinz 397g")
+  Pre_o__Ketchup_Trad__Heinz_397g                 String?                  @map("Preço: Ketchup Trad. Heinz 397g")
+  Presente__Ketchup_Trad__Heinz_320g              String?                  @map("Presente: Ketchup Trad. Heinz 320g")
+  Pre_o__Ketchup_Trad__Heinz_320g                 String?                  @map("Preço: Ketchup Trad. Heinz 320g")
+  Presente__Ketchup_Trad__Heinz_260g              String?                  @map("Presente: Ketchup Trad. Heinz 260g")
+  Pre_o__Ketchup_Trad__Heinz_260g                 String?                  @map("Preço: Ketchup Trad. Heinz 260g")
+  Presente__Ketchup_Bacon_e_Cebola_Heinz_397g     String?                  @map("Presente: Ketchup Bacon e Cebola Heinz 397g")
+  Pre_o__Ketchup_Bacon_e_Cebola_Heinz_397g        String?                  @map("Preço: Ketchup Bacon e Cebola Heinz 397g")
+  Presente__Ketchup_Picante_Heinz_397g            String?                  @map("Presente: Ketchup Picante Heinz 397g")
+  Pre_o__Ketchup_Picante_Heinz_397g               String?                  @map("Preço: Ketchup Picante Heinz 397g")
+  Presente__Ketchup_Picante_Quero_400g            String?                  @map("Presente: Ketchup Picante Quero 400g")
+  Pre_o__Ketchup_Picante_Quero_400g               String?                  @map("Preço: Ketchup Picante Quero 400g")
+  Presente__Maionese_Trad__Heinz_390g             String?                  @map("Presente: Maionese Trad. Heinz 390g")
+  Pre_o__Maionese_Trad__Heinz_390g                String?                  @map("Preço: Maionese Trad. Heinz 390g")
+  Presente__Maionese_Trad__Hemmer_SC_200g         String?                  @map("Presente: Maionese Trad. Hemmer SC 200g")
+  Pre_o__Maionese_Trad__Hemmer_SC_200g            String?                  @map("Preço: Maionese Trad. Hemmer SC 200g")
+  Presente__Maionese_Trad__Quero_SC_200g          String?                  @map("Presente: Maionese Trad. Quero SC 200g")
+  Pre_o__Maionese_Trad__Quero_SC_200g             String?                  @map("Preço: Maionese Trad. Quero SC 200g")
+  Presente__Maionese_Trad__Heinz_215g             String?                  @map("Presente: Maionese Trad. Heinz 215g")
+  Pre_o__Maionese_Trad__Heinz_215g                String?                  @map("Preço: Maionese Trad. Heinz 215g")
+  Presente__Maionese_Trad__Heinz_400g             String?                  @map("Presente: Maionese Trad. Heinz 400g")
+  Pre_o__Maionese_Trad__Heinz_400g                String?                  @map("Preço: Maionese Trad. Heinz 400g")
+  Presente__Extrato_de_Tomate_Quero_SC_300g       String?                  @map("Presente: Extrato de Tomate Quero SC 300g")
+  Pre_o__Extrato_de_Tomate_Quero_SC_300g          String?                  @map("Preço: Extrato de Tomate Quero SC 300g")
+  Presente__Molho_Bolonhesa_Quero_SC_240g         String?                  @map("Presente: Molho Bolonhesa Quero SC 240g")
+  Pre_o__Molho_Bolonhesa_Quero_SC_240g            String?                  @map("Preço: Molho Bolonhesa Quero SC 240g")
+  Presente__Molho_Manjeric_o_Heinz_SC_240g        String?                  @map("Presente: Molho Manjericão Heinz SC 240g")
+  Pre_o__Molho_Manjeric_o_Heinz_SC_240g           String?                  @map("Preço: Molho Manjericão Heinz SC 240g")
+  Presente__Molho_Bolonhesa_Heinz_SC_240g         String?                  @map("Presente: Molho Bolonhesa Heinz SC 240g")
+  Pre_o__Molho_Bolonhesa_Heinz_SC_240g            String?                  @map("Preço: Molho Bolonhesa Heinz SC 240g")
+  Presente__Molho_Bas_lico_Heinz_VD_320g          String?                  @map("Presente: Molho Basílico Heinz VD 320g")
+  Pre_o__Molho_Bas_lico_Heinz_VD_320g             String?                  @map("Preço: Molho Basílico Heinz VD 320g")
+  Presente__Pepinos_em_Vinagre_Suave_Taua_300g    String?                  @map("Presente: Pepinos em Vinagre Suave Taua 300g")
+  Pre_o__Pepinos_em_Vinagre_Suave_Taua_300g       String?                  @map("Preço: Pepinos em Vinagre Suave Taua 300g")
+  Presente__Pepinos_Rodelas_Agri__Hemmer_400g     String?                  @map("Presente: Pepinos Rodelas Agri. Hemmer 400g")
+  Pre_o__Pepinos_Rodelas_Agri__Hemmer_400g        String?                  @map("Preço: Pepinos Rodelas Agri. Hemmer 400g")
+  Presente__Ervilha_e_Milho_Quero_LT_170g         String?                  @map("Presente: Ervilha e Milho Quero LT 170g")
+  Pre_o__Ervilha_e_Milho_Quero_LT_170g            String?                  @map("Preço: Ervilha e Milho Quero LT 170g")
+  Presente__Ervilha_e_Milho_Quero_SC_170g         String?                  @map("Presente: Ervilha e Milho Quero SC 170g")
+  Pre_o__Ervilha_e_Milho_Quero_SC_170g            String?                  @map("Preço: Ervilha e Milho Quero SC 170g")
+  Presente__Pepinos_Cond__Suave_Hemmer_300g       String?                  @map("Presente: Pepinos Cond. Suave Hemmer 300g")
+  Pre_o__Pepinos_Cond__Suave_Hemmer_300g          String?                  @map("Preço: Pepinos Cond. Suave Hemmer 300g")
+  Presente__Pepinos_em_Vinagre_Suave_Taua_300g_1  String?                  @map("Presente: Pepinos em Vinagre Suave Taua 300g_1")
+  Pre_o__Pepinos_em_Vinagre_Suave_Taua_300g_1     String?                  @map("Preço: Pepinos em Vinagre Suave Taua 300g_1")
+  Presente__Barbecue_Hemmer_330g                  String?                  @map("Presente: Barbecue Hemmer 330g")
+  Pre_o__Barbecue_Hemmer_330g                     String?                  @map("Preço: Barbecue Hemmer 330g")
+  Presente__Barbecue_Heinz_397g                   String?                  @map("Presente: Barbecue Heinz 397g")
+  Pre_o__Barbecue_Heinz_397g                      String?                  @map("Preço: Barbecue Heinz 397g")
+  Presente__Ketchup_Trad__Heinz_1_033Kg           String?                  @map("Presente: Ketchup Trad. Heinz 1,033Kg")
+  Pre_o__Ketchup_Trad__Heinz_1_033Kg              String?                  @map("Preço: Ketchup Trad. Heinz 1,033Kg")
+  Presente__Ketchup_Trad__Quero_1028g             String?                  @map("Presente: Ketchup Trad. Quero 1028g")
+  Pre_o__Ketchup_Trad__Quero_1028g                String?                  @map("Preço: Ketchup Trad. Quero 1028g")
+  Presente__Ketchup_Trad__Hemmer_750g             String?                  @map("Presente: Ketchup Trad. Hemmer 750g")
+  Pre_o__Ketchup_Trad__Hemmer_750g                String?                  @map("Preço: Ketchup Trad. Hemmer 750g")
+  Presente__Ketchup_Picles_Heinz_397g             String?                  @map("Presente: Ketchup Picles Heinz 397g")
+  Pre_o__Ketchup_Picles_Heinz_397g                String?                  @map("Preço: Ketchup Picles Heinz 397g")
+  Presente__Ketchup_Curry_Heinz_397g              String?                  @map("Presente: Ketchup Curry Heinz 397g")
+  Pre_o__Ketchup_Curry_Heinz_397g                 String?                  @map("Preço: Ketchup Curry Heinz 397g")
+  Presente__Ketchup_Zero_Hemmer_310g              String?                  @map("Presente: Ketchup Zero Hemmer 310g")
+  Pre_o__Ketchup_Zero_Hemmer_310g                 String?                  @map("Preço: Ketchup Zero Hemmer 310g")
+  Presente__Maionese_Trad__Hemmer_670g            String?                  @map("Presente: Maionese Trad. Hemmer 670g")
+  Pre_o__Maionese_Trad__Hemmer_670g               String?                  @map("Preço: Maionese Trad. Hemmer 670g")
+  Presente__Maionese_Trad__Hemmer_SC_700g         String?                  @map("Presente: Maionese Trad. Hemmer SC 700g")
+  Pre_o__Maionese_Trad__Hemmer_SC_700g            String?                  @map("Preço: Maionese Trad. Hemmer SC 700g")
+  Presente__Maionese_Trad__Hemmer_290g            String?                  @map("Presente: Maionese Trad. Hemmer 290g")
+  Pre_o__Maionese_Trad__Hemmer_290g               String?                  @map("Preço: Maionese Trad. Hemmer 290g")
+  Presente__Maionese_Trad__Quero_495g             String?                  @map("Presente: Maionese Trad. Quero 495g")
+  Pre_o__Maionese_Trad__Quero_495g                String?                  @map("Preço: Maionese Trad. Quero 495g")
+  Presente__Molho_Trad__Hemmer_SC_300g            String?                  @map("Presente: Molho Trad. Hemmer SC 300g")
+  Pre_o__Molho_Trad__Hemmer_SC_300g               String?                  @map("Preço: Molho Trad. Hemmer SC 300g")
+  Presente__Molho_Pizza_Quero_SC_240g             String?                  @map("Presente: Molho Pizza Quero SC 240g")
+  Pre_o__Molho_Pizza_Quero_SC_240g                String?                  @map("Preço: Molho Pizza Quero SC 240g")
+  Presente__Molho_Azeitona_Heinz_SC_240g          String?                  @map("Presente: Molho Azeitona Heinz SC 240g")
+  Pre_o__Molho_Azeitona_Heinz_SC_240g             String?                  @map("Preço: Molho Azeitona Heinz SC 240g")
+  Presente__Molho_Trad__Quero_SC_1020g            String?                  @map("Presente: Molho Trad. Quero SC 1020g")
+  Pre_o__Molho_Trad__Quero_SC_1020g               String?                  @map("Preço: Molho Trad. Quero SC 1020g")
+  Presente__Molho_Trad__Heinz_SC_1020g            String?                  @map("Presente: Molho Trad. Heinz SC 1020g")
+  Pre_o__Molho_Trad__Heinz_SC_1020g               String?                  @map("Preço: Molho Trad. Heinz SC 1020g")
+  Presente__Pepinos_Rodelas_Agri__Hemmer_440g     String?                  @map("Presente: Pepinos Rodelas Agri. Hemmer 440g")
+  Pre_o__Pepinos_Rodelas_Agri__Hemmer_440g        String?                  @map("Preço: Pepinos Rodelas Agri. Hemmer 440g")
+  Presente__Mostarda_Amarela_Hemmer_700g          String?                  @map("Presente: Mostarda Amarela Hemmer 700g")
+  Pre_o__Mostarda_Amarela_Hemmer_700g             String?                  @map("Preço: Mostarda Amarela Hemmer 700g")
+  Presente__Mostarda_Escura_Hemmer_200g           String?                  @map("Presente: Mostarda Escura Hemmer 200g")
+  Pre_o__Mostarda_Escura_Hemmer_200g              String?                  @map("Preço: Mostarda Escura Hemmer 200g")
+  Presente__Mostarda_Mel_Heinz_220g               String?                  @map("Presente: Mostarda Mel Heinz 220g")
+  Pre_o__Mostarda_Mel_Heinz_220g                  String?                  @map("Preço: Mostarda Mel Heinz 220g")
+  respostas_questionario                          respostas_questionario[]
+  respostas_marca                                 respostas_marca[]
+}
