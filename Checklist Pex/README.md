@@ -6,7 +6,7 @@ Código do app de checklist PEX: https://checklist-pex.drivetriunfante-locomotiv
 backend/    API NestJS + Prisma (PostgreSQL)
   prisma/   schema.prisma + seeds
   scripts/  seeds e correções pontuais já rodadas (histórico)
-frontend/   React + Vite
+frontend/   Vue + Vite
 ```
 
 Não estão aqui: o `.env` com as senhas, o banco de dados, as imagens das indústrias (`public/`), `node_modules` e `dist`.
